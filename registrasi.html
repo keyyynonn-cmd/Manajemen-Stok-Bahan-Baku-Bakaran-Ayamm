@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Daftar Akun - Bakaran Ayam Pedas</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="login-page">
+
+    <!-- DEKORASI -->
+    <div class="login-decor decor-fire decor-1">🔥</div>
+    <div class="login-decor decor-chili decor-2">🌶️</div>
+    <div class="login-decor decor-chicken decor-3">🍗</div>
+    <div class="login-decor decor-chicken decor-4">🐔</div>
+    <div class="login-decor decor-chili decor-5">🌶️</div>
+    <div class="login-decor decor-fire decor-6">🔥</div>
+
+    <!-- BINTANG -->
+    <div class="login-stars star-1">✦</div>
+    <div class="login-stars star-2">✦</div>
+    <div class="login-stars star-3">✧</div>
+
+    <!-- GELOMBANG -->
+    <svg class="login-wave" viewBox="0 0 1536 400"
+         preserveAspectRatio="none"
+         xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 130 C220 50 420 20 650 45 C900 70 1050 145 1280 125 C1400 115 1480 90 1536 70 L1536 400 L0 400 Z"
+              fill="#85162C"/>
+    </svg>
+
+    <!-- CARD REGISTER -->
+    <main class="login-card">
+
+        <div class="login-logo">
+            <img src="logo bakaran ayam.png" alt="Logo Bakaran Ayam">
+        </div>
+
+        <h1>Daftar Akun</h1>
+
+        <p class="login-description">
+            Buat akun untuk mengakses manajemen stok dapur
+        </p>
+
+        <div class="login-divider">
+            <span></span>
+            <small>REGISTRASI KARYAWAN</small>
+            <span></span>
+        </div>
+
+        <!-- PESAN -->
+        <div id="pesanAuth"
+             class="auth-message"
+             style="display:none;">
+        </div>
+
+        <!-- FORM REGISTER -->
+        <form id="formRegister">
+
+            <div class="login-input-group">
+                <input
+                    type="text"
+                    id="regNama"
+                    name="nama"
+                    placeholder="Nama lengkap"
+                    autocomplete="name"
+                    required>
+                <span class="input-icon">♙</span>
+            </div>
+
+            <div class="login-input-group">
+                <input
+                    type="email"
+                    id="regEmail"
+                    name="email"
+                    placeholder="Email"
+                    autocomplete="email"
+                    required>
+                <span class="input-icon">✉</span>
+            </div>
+
+            <div class="login-input-group">
+                <input
+                    type="password"
+                    id="regPassword"
+                    name="password"
+                    placeholder="Buat password (minimal 8 karakter)"
+                    minlength="8"
+                    autocomplete="new-password"
+                    required>
+                <span class="input-icon">♙</span>
+            </div>
+
+            <button type="submit" class="login-submit">
+                Daftar Sekarang
+            </button>
+
+        </form>
+
+        <div class="register-link">
+            Sudah punya akun?
+            <a href="login.html">Login</a>
+        </div>
+
+    </main>
+
+    <script src="app.js"></script>
+    <script src="jquery-ui-app.js"></script>
+
+</body>
+</html>

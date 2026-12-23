@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Transaksi Stok - Bakaran Ayam Pedas</title>
+<link href="style.css" rel="stylesheet"/>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body data-page="transaksi">
+<div class="app-layout">
+<aside class="sidebar">
+<div>
+<div class="brand-box" style="margin-bottom:18px;">
+<div class="brand-logo-icon">
+<img alt="Logo Bakaran Ayam" src="logo bakaran ayam.png"/>
+
+</div>
+<div class="brand-text-wrap">
+<span class="brand-title">Bakaran Ayam Pedas</span>
+<span class="brand-subtitle">MANAJEMEN STOK</span>
+</div>
+<button aria-label="Tutup atau buka menu" class="sidebar-toggle" id="sidebarToggle" title="Tutup atau buka menu" type="button">☰</button></div>
+<ul class="nav-list">
+<li><a class="nav-link" href="home.html">Ringkasan</a></li>
+<li><a class="nav-link" href="bahan.html">Bahan Baku</a></li>
+<li><a class="nav-link active" href="transaksi.html">Transaksi Stok</a></li>
+<li><a class="nav-link" href="laporan.html">Laporan</a></li>
+<li><a class="nav-link" href="menu.html">Menu &amp; Resep</a></li>
+<li><a class="nav-link" href="supplier.html">Supplier</a></li>
+</ul>
+</div>
+
+<a aria-label="Buka profil akun" class="user-panel-link" href="profil.html"><div class="user-panel"><div class="user-info"><span class="user-avatar"><img alt="Foto profil" class="user-avatar-image" id="userPhoto"/><span id="userInitial">AK</span></span><div><div id="userName">Memuat...</div><div id="userEmail">Memuat...</div></div></div><span class="user-profile-chevron">›</span></div></a></aside>
+<main class="main-content">
+<div class="top-bar">
+<div>
+<div style="font-size:11px; color:var(--text-muted); font-weight:700;">PERGERAKAN STOK</div>
+<h1 class="page-title">Transaksi stok</h1>
+<p style="color:var(--text-muted);">Catatan bahan masuk dari belanja dan bahan keluar untuk produksi.</p>
+</div>
+<button class="btn btn-primary" id="btnBukaModalTransaksi" type="button">+ Catat transaksi</button>
+</div>
+<div class="card">
+<div style="display:flex; gap:8px; margin-bottom:14px;">
+<button class="btn btn-primary filter-trx" data-jenis="semua" type="button">Semua</button>
+<button class="btn filter-trx" data-jenis="masuk" type="button">Masuk</button>
+<button class="btn filter-trx" data-jenis="keluar" type="button">Keluar</button>
+</div>
+<div id="daftarTransaksi"></div>
+</div>
+</main>
+</div>
+<!-- Modal Catat Transaksi -->
+<div class="modal-backdrop" id="modalTransaksi">
+<div class="modal-box">
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+<h3>Catat transaksi</h3>
+<button class="btn tutup-modal" data-target="#modalTransaksi" type="button">✕</button>
+</div>
+<form id="formCatatTransaksi">
+<input id="jenisTransaksi" name="jenis" type="hidden" value="masuk"/>
+<div class="form-row-2" style="margin-bottom:12px;">
+<button class="btn btn-primary" id="tabTrxMasuk" type="button">↙ Masuk</button>
+<button class="btn" id="tabTrxKeluar" type="button">↗ Keluar</button>
+</div>
+<div class="form-group">
+<label for="pilihBahanTrx">Bahan</label>
+<select class="form-control" id="pilihBahanTrx" name="bahan_id" required=""></select>
+</div>
+<div class="form-row-2">
+<div class="form-group">
+<label for="jumlahTrx" id="labelJumlahTrx">Jumlah</label>
+<input class="form-control" id="jumlahTrx" name="jumlah" required="" step="0.1" type="number" value="5"/>
+</div>
+<div class="form-group">
+<label for="totalBelanjaTrx">Total belanja</label>
+<input class="form-control" id="totalBelanjaTrx" name="total_belanja" type="number" value="120000"/>
+</div>
+</div>
+<div class="form-group">
+<label for="tanggalTrx">Tanggal</label>
+<input class="form-control" id="tanggalTrx" name="tanggal" required="" type="date" value="2026-12-11"/>
+</div>
+<div class="form-group">
+<label for="supplierTrx">Supplier</label>
+<select class="form-control" id="supplierTrx" name="supplier_id">
+<option value="">Tanpa supplier</option>
+</select>
+</div>
+<div class="form-group">
+<label for="keteranganTrx">Keterangan</label>
+<textarea class="form-control" id="keteranganTrx" name="keterangan" placeholder="Kulakan pagi" rows="2"></textarea>
+</div>
+<div id="previewStokTrx" style="background:#f8f5f0; padding:10px; border-radius:8px; font-size:12px; color:var(--text-muted); margin-bottom:14px;">
+                Stok sekarang 15 liter → setelah dicatat 20 liter · Rp 24.000 / liter
+            </div>
+<div style="display:flex; justify-content:flex-end; gap:8px;">
+<button class="btn tutup-modal" data-target="#modalTransaksi" type="button">Batal</button>
+<button class="btn btn-primary" type="submit">Catat</button>
+</div>
+</form>
+</div>
+</div>
+<script src="app.js"></script>
+<script src="jquery-ui-app.js"></script>
+</body>
+</html>

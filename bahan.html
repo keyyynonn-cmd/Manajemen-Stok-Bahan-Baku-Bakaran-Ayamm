@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bahan Baku - Bakaran Ayam Pedas</title>
+<link href="style.css" rel="stylesheet"/>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body data-page="bahan">
+<div class="app-layout">
+<aside class="sidebar">
+<div>
+<div class="brand-box" style="margin-bottom:18px;">
+<div class="brand-logo-icon">
+<img alt="Logo Bakaran Ayam" src="logo bakaran ayam.png"/>
+
+</div>
+<div class="brand-text-wrap">
+<span class="brand-title">Bakaran Ayam Pedas</span>
+<span class="brand-subtitle">MANAJEMEN STOK</span>
+</div>
+<button aria-label="Tutup atau buka menu" class="sidebar-toggle" id="sidebarToggle" title="Tutup atau buka menu" type="button">☰</button></div>
+<ul class="nav-list">
+<li><a class="nav-link" href="home.html">Ringkasan</a></li>
+<li><a class="nav-link active" href="bahan.html">Bahan Baku</a></li>
+<li><a class="nav-link" href="transaksi.html">Transaksi Stok</a></li>
+<li><a class="nav-link" href="laporan.html">Laporan</a></li>
+<li><a class="nav-link" href="menu.html">Menu &amp; Resep</a></li>
+<li><a class="nav-link" href="supplier.html">Supplier</a></li>
+</ul>
+</div>
+
+<a aria-label="Buka profil akun" class="user-panel-link" href="profil.html"><div class="user-panel"><div class="user-info"><span class="user-avatar"><img alt="Foto profil" class="user-avatar-image" id="userPhoto"/><span id="userInitial">AK</span></span><div><div id="userName">Memuat...</div><div id="userEmail">Memuat...</div></div></div><span class="user-profile-chevron">›</span></div></a></aside>
+<main class="main-content">
+<div class="top-bar">
+<div>
+<div style="font-size:11px; color:var(--text-muted); font-weight:700;">GUDANG</div>
+<h1 class="page-title">Bahan baku</h1>
+<p id="infoJumlahBahan" style="color:var(--text-muted);">2 jenis bahan terdaftar di gudang dapur.</p>
+</div>
+<button class="btn btn-primary" id="btnBukaModalBahan" type="button">+ Tambah bahan</button>
+</div>
+<div class="card">
+<div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+<input class="form-control" id="cariBahan" placeholder="Cari bahan..." style="max-width:240px;" type="text"/>
+<button class="btn btn-primary filter-kat" data-kat="Semua" type="button">Semua</button>
+<button class="btn filter-kat" data-kat="Bahan Utama" type="button">Bahan Utama</button>
+<button class="btn filter-kat" data-kat="Bumbu" type="button">Bumbu</button>
+<button class="btn filter-kat" data-kat="Sayur" type="button">Sayur</button>
+<button class="btn filter-kat" data-kat="Minyak &amp; Saus" type="button">Minyak &amp; Saus</button>
+<button class="btn filter-kat" data-kat="Kemasan" type="button">Kemasan</button>
+<button class="btn filter-kat" data-kat="Perlengkapan" type="button">Perlengkapan</button>
+<button class="btn filter-kat" data-kat="Lainnya" type="button">Lainnya</button>
+</div>
+<table>
+<thead>
+<tr>
+<th>BAHAN</th>
+<th>KATEGORI</th>
+<th>STOK</th>
+<th>STATUS</th>
+<th>AKSI</th>
+</tr>
+</thead>
+<tbody id="tabelBahanBody"></tbody>
+</table>
+</div>
+</main>
+</div>
+<!-- Modal Tambah Bahan -->
+<div class="modal-backdrop" id="modalBahan">
+<div class="modal-box">
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+<h3>Tambah bahan</h3>
+<button class="btn tutup-modal" data-target="#modalBahan" type="button">✕</button>
+</div>
+<form id="formTambahBahan">
+<div class="form-group">
+<label for="namaBahan">Nama bahan</label>
+<input class="form-control" id="namaBahan" name="nama_bahan" placeholder="Contoh: Ayam potong" required="" type="text"/>
+</div>
+<div class="form-row-2">
+<div class="form-group">
+<label for="kategoriBahan">Kategori</label>
+<select class="form-control" id="kategoriBahan" name="kategori">
+<option>Bahan Utama</option>
+<option selected="">Bumbu</option>
+<option>Sayur</option>
+<option>Minyak &amp; Saus</option>
+<option>Kemasan</option>
+<option>Perlengkapan</option>
+<option>Lainnya</option>
+</select>
+</div>
+<div class="form-group">
+<label for="satuanBahan">Satuan</label>
+<select class="form-control" id="satuanBahan" name="satuan">
+<option selected="" value="kg">kg</option>
+<option value="liter">liter</option>
+<option value="ekor">ekor</option>
+<option value="pcs">pcs</option>
+<option value="pack">pack</option>
+</select>
+</div>
+</div>
+<div class="form-row-3">
+<div class="form-group">
+<label for="stokAwal">Stok</label>
+<input class="form-control" id="stokAwal" name="stok" required="" step="0.1" type="number" value="0"/>
+</div>
+<div class="form-group">
+<label for="stokMinimum">Minimum</label>
+<input class="form-control" id="stokMinimum" name="minimum" required="" step="0.1" type="number" value="0"/>
+</div>
+<div class="form-group">
+<label for="hargaSatuan">Harga/satuan</label>
+<input class="form-control" id="hargaSatuan" name="harga_satuan" type="number" value="0"/>
+</div>
+</div>
+<div class="form-group">
+<label for="supplierBahan">Supplier</label>
+<select class="form-control" id="supplierBahan" name="supplier_id">
+<option value="">Tanpa supplier</option>
+</select>
+</div>
+<div class="form-group">
+<label for="catatanBahan">Catatan</label>
+<textarea class="form-control" id="catatanBahan" name="catatan" placeholder="Opsional" rows="2"></textarea>
+</div>
+<div style="display:flex; justify-content:flex-end; gap:8px;">
+<button class="btn tutup-modal" data-target="#modalBahan" type="button">Batal</button>
+<button class="btn btn-primary" type="submit">Simpan</button>
+</div>
+</form>
+</div>
+</div>
+<!-- Modal Edit Bahan -->
+<div class="modal-backdrop" id="modalEditBahan">
+<div class="modal-box">
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+<h3>Edit bahan</h3>
+<button class="btn tutup-modal" data-target="#modalEditBahan" type="button">✕</button>
+</div>
+<form id="formEditBahan">
+<input id="editIdBahan" name="id" type="hidden"/>
+<div class="form-group">
+<label for="editNamaBahan">Nama bahan</label>
+<input class="form-control" id="editNamaBahan" name="nama_bahan" required="" type="text"/>
+</div>
+<div class="form-row-2">
+<div class="form-group">
+<label for="editKategoriBahan">Kategori</label>
+<select class="form-control" id="editKategoriBahan" name="kategori">
+<option>Bahan Utama</option>
+<option>Bumbu</option>
+<option>Sayur</option>
+<option>Minyak &amp; Saus</option>
+<option>Kemasan</option>
+<option>Perlengkapan</option>
+<option>Lainnya</option>
+</select>
+</div>
+<div class="form-group">
+<label for="editSatuanBahan">Satuan</label>
+<select class="form-control" id="editSatuanBahan" name="satuan">
+<option value="kg">kg</option>
+<option value="liter">liter</option>
+<option value="ekor">ekor</option>
+<option value="pcs">pcs</option>
+<option value="pack">pack</option>
+</select>
+</div>
+</div>
+<div class="form-row-3">
+<div class="form-group">
+<label for="editStokBahan">Stok</label>
+<input class="form-control" id="editStokBahan" name="stok" required="" step="0.1" type="number"/>
+</div>
+<div class="form-group">
+<label for="editMinimumBahan">Minimum</label>
+<input class="form-control" id="editMinimumBahan" name="minimum" required="" step="0.1" type="number"/>
+</div>
+<div class="form-group">
+<label for="editHargaBahan">Harga/satuan</label>
+<input class="form-control" id="editHargaBahan" name="harga_satuan" type="number"/>
+</div>
+</div>
+<div class="form-group">
+<label for="editCatatanBahan">Catatan</label>
+<textarea class="form-control" id="editCatatanBahan" name="catatan" rows="2"></textarea>
+</div>
+<div style="display:flex; justify-content:flex-end; gap:8px;">
+<button class="btn tutup-modal" data-target="#modalEditBahan" type="button">Batal</button>
+<button class="btn btn-primary" type="submit">Simpan Perubahan</button>
+</div>
+</form>
+</div>
+</div>
+<script src="app.js"></script>
+<script src="jquery-ui-app.js"></script>
+</body>
+</html>

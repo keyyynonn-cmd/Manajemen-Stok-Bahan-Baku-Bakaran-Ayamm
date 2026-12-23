@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Menu &amp; Resep - Bakaran Ayam Pedas</title>
+<link href="style.css" rel="stylesheet"/>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body data-page="menu">
+<div class="app-layout">
+<aside class="sidebar">
+<div>
+<div class="brand-box" style="margin-bottom:18px;">
+<div class="brand-logo-icon">
+<img alt="Logo Bakaran Ayam" src="logo bakaran ayam.png"/>
+
+</div>
+<div class="brand-text-wrap">
+<span class="brand-title">Bakaran Ayam Pedas</span>
+<span class="brand-subtitle">MANAJEMEN STOK</span>
+</div>
+<button aria-label="Tutup atau buka menu" class="sidebar-toggle" id="sidebarToggle" title="Tutup atau buka menu" type="button">☰</button></div>
+<ul class="nav-list">
+<li><a class="nav-link" href="home.html">Ringkasan</a></li>
+<li><a class="nav-link" href="bahan.html">Bahan Baku</a></li>
+<li><a class="nav-link" href="transaksi.html">Transaksi Stok</a></li>
+<li><a class="nav-link" href="laporan.html">Laporan</a></li>
+<li><a class="nav-link active" href="menu.html">Menu &amp; Resep</a></li>
+<li><a class="nav-link" href="supplier.html">Supplier</a></li>
+</ul>
+</div>
+
+<a aria-label="Buka profil akun" class="user-panel-link" href="profil.html"><div class="user-panel"><div class="user-info"><span class="user-avatar"><img alt="Foto profil" class="user-avatar-image" id="userPhoto"/><span id="userInitial">AK</span></span><div><div id="userName">Memuat...</div><div id="userEmail">Memuat...</div></div></div><span class="user-profile-chevron">›</span></div></a></aside>
+<main class="main-content">
+<div class="top-bar">
+<div>
+<div style="font-size:11px; color:var(--text-muted); font-weight:700;">DAPUR</div>
+<h1 class="page-title">Menu &amp; resep</h1>
+<p style="color:var(--text-muted);">Kaitkan bahan ke setiap menu agar stok berkurang otomatis saat produksi dicatat.</p>
+</div>
+<button class="btn btn-primary" id="btnBukaModalMenu" type="button">+ Tambah menu</button>
+</div>
+<div class="card" id="daftarMenuBox" style="text-align:center; padding:36px;">
+<div style="font-weight:700; margin-bottom:6px;">Belum ada menu</div>
+<p style="color:var(--text-muted); font-size:13px; margin-bottom:14px;">Tambahkan menu seperti Ayam Bakar Pedas beserta resep bahannya, lalu catat produksi harian.</p>
+<button class="btn btn-primary" id="btnBukaModalMenuEmpty" type="button">+ Tambah menu</button>
+</div>
+</main>
+</div>
+<div class="modal-backdrop" id="modalMenu">
+<div class="modal-box">
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+<h3>Tambah menu</h3>
+<button class="btn tutup-modal" data-target="#modalMenu" type="button">✕</button>
+</div>
+<form id="formTambahMenu">
+<div class="form-group">
+<label for="namaMenu">Nama menu</label>
+<input class="form-control" id="namaMenu" name="nama_menu" placeholder="Contoh: Ayam Bakar Pedas" required="" type="text"/>
+</div>
+<div class="form-row-2">
+<div class="form-group">
+<label for="hargaJualMenu">Harga jual</label>
+<input class="form-control" id="hargaJualMenu" name="harga_jual" type="number" value="0"/>
+</div>
+<div class="form-group">
+<label for="deskripsiMenu">Deskripsi</label>
+<input class="form-control" id="deskripsiMenu" name="deskripsi" placeholder="Opsional" type="text"/>
+</div>
+</div>
+<div class="form-group">
+<label>Resep per porsi</label>
+<div class="form-row-2">
+<select class="form-control" id="resepBahanId" name="bahan_id"></select>
+<input class="form-control" id="resepJumlah" name="jumlah_per_porsi" step="0.01" type="number" value="0"/>
+</div>
+<div style="font-size:11px; color:var(--text-muted); margin-top:6px;">Jumlah bahan yang dipakai untuk 1 porsi. Stok akan berkurang otomatis saat produksi dicatat.</div>
+</div>
+<div style="display:flex; justify-content:flex-end; gap:8px;">
+<button class="btn tutup-modal" data-target="#modalMenu" type="button">Batal</button>
+<button class="btn btn-primary" type="submit">Simpan</button>
+</div>
+</form>
+</div>
+</div>
+<script src="app.js"></script>
+<script src="jquery-ui-app.js"></script>
+</body>
+</html>

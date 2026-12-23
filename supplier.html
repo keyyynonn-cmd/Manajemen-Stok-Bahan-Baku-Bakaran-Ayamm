@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Supplier - Bakaran Ayam Pedas</title>
+<link href="style.css" rel="stylesheet"/>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body data-page="supplier">
+<div class="app-layout">
+<aside class="sidebar">
+<div>
+<div class="brand-box" style="margin-bottom:18px;">
+<div class="brand-logo-icon">
+<img alt="Logo Bakaran Ayam" src="logo bakaran ayam.png"/>
+
+</div>
+<div class="brand-text-wrap">
+<span class="brand-title">Bakaran Ayam Pedas</span>
+<span class="brand-subtitle">MANAJEMEN STOK</span>
+</div>
+<button aria-label="Tutup atau buka menu" class="sidebar-toggle" id="sidebarToggle" title="Tutup atau buka menu" type="button">☰</button></div>
+<ul class="nav-list">
+<li><a class="nav-link" href="home.html">Ringkasan</a></li>
+<li><a class="nav-link" href="bahan.html">Bahan Baku</a></li>
+<li><a class="nav-link" href="transaksi.html">Transaksi Stok</a></li>
+<li><a class="nav-link" href="laporan.html">Laporan</a></li>
+<li><a class="nav-link" href="menu.html">Menu &amp; Resep</a></li>
+<li><a class="nav-link active" href="supplier.html">Supplier</a></li>
+</ul>
+</div>
+
+<a aria-label="Buka profil akun" class="user-panel-link" href="profil.html"><div class="user-panel"><div class="user-info"><span class="user-avatar"><img alt="Foto profil" class="user-avatar-image" id="userPhoto"/><span id="userInitial">AK</span></span><div><div id="userName">Memuat...</div><div id="userEmail">Memuat...</div></div></div><span class="user-profile-chevron">›</span></div></a></aside>
+<main class="main-content">
+<div class="top-bar">
+<div>
+<div style="font-size:11px; color:var(--text-muted); font-weight:700;">PEMASOK</div>
+<h1 class="page-title">Supplier</h1>
+<p style="color:var(--text-muted);">Daftar pemasok bahan baku beserta kontak dan harga belinya.</p>
+</div>
+<button class="btn btn-primary" id="btnBukaModalSupplier" type="button">+ Tambah supplier</button>
+</div>
+<div id="daftarSupplier" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:14px;"></div>
+</main>
+</div>
+<div class="modal-backdrop" id="modalSupplier">
+<div class="modal-box">
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+<h3>Tambah supplier</h3>
+<button class="btn tutup-modal" data-target="#modalSupplier" type="button">✕</button>
+</div>
+<form id="formTambahSupplier">
+<div class="form-group">
+<label for="namaSupplier">Nama supplier</label>
+<input class="form-control" id="namaSupplier" name="nama_supplier" placeholder="Contoh: Pasar Cerme" required="" type="text"/>
+</div>
+<div class="form-group">
+<label for="kontakSupplier">No. HP / Kontak</label>
+<input class="form-control" id="kontakSupplier" name="kontak" placeholder="089879235202" type="text"/>
+</div>
+<div class="form-group">
+<label for="alamatSupplier">Alamat</label>
+<input class="form-control" id="alamatSupplier" name="alamat" placeholder="Alamat pemasok" type="text"/>
+</div>
+<div class="form-group">
+<label for="catatanSupplier">Catatan</label>
+<textarea class="form-control" id="catatanSupplier" name="catatan" placeholder="Jadwal kirim, syarat bayar..." rows="2"></textarea>
+</div>
+<div style="display:flex; justify-content:flex-end; gap:8px;">
+<button class="btn tutup-modal" data-target="#modalSupplier" type="button">Batal</button>
+<button class="btn btn-primary" type="submit">Simpan</button>
+</div>
+</form>
+</div>
+</div>
+<script src="app.js"></script>
+<script src="jquery-ui-app.js"></script>
+</body>
+</html>

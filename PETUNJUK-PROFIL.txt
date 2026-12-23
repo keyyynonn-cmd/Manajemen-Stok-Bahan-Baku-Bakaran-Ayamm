@@ -1,0 +1,11 @@
+PERBAIKAN HALAMAN PROFIL - BAKARAN AYAM PEDAS
+
+1. Salin folder project ini ke htdocs XAMPP.
+2. Jalankan Apache dan MySQL.
+3. Jika membuat database baru, import database.sql di phpMyAdmin. Kolom profil sudah termasuk.
+4. Jika database lama sudah berisi data, buka database bakaran_ayam_db lalu jalankan tambah_kolom_profil.sql SATU KALI saja. Jangan jalankan jika kolom jabatan, lokasi, keahlian, foto_profil, dan foto_cover sudah tersedia.
+5. Buka melalui http://localhost/NAMA_FOLDER/login.html (jangan buka file HTML dengan double-click).
+6. Login, lalu klik bagian profil di sidebar. Halaman profil bernama profil.html.
+7. Edit Profile untuk mengubah nama, jabatan, lokasi, keahlian, foto profil, dan cover. Format gambar JPG/PNG/WEBP maksimal 3 MB.
+
+PENTING: Proyek ini memakai PDO dari config/database.php dan database bakaran_ayam_db. Jangan mengganti api/auth.php atau config/database.php dengan file koneksi MySQLi dari proyek lain karena struktur koneksinya berbeda.

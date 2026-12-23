@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ringkasan Stok - Bakaran Ayam Pedas</title>
+<link href="style.css" rel="stylesheet"/>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<style>
+        /* Tanggal dan jam sederhana di atas tombol */
+        .topbar-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+        }
+
+        .datetime-simple {
+            display: flex;
+            gap: 5px;
+            font-size: 12px;
+            color: #777;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+<div class="app-layout">
+<!-- SIDEBAR -->
+<aside class="sidebar">
+<div>
+<div class="brand-box" style="margin-bottom:18px;">
+<div class="brand-logo-icon">
+<img alt="Logo Bakaran Ayam" src="logo bakaran ayam.png"/>
+
+</div>
+<div class="brand-text-wrap">
+<span class="brand-title">Bakaran Ayam Pedas</span>
+<span class="brand-subtitle">MANAJEMEN STOK</span>
+</div>
+<button aria-label="Tutup atau buka menu" class="sidebar-toggle" id="sidebarToggle" title="Tutup atau buka menu" type="button">☰</button></div>
+<ul class="nav-list">
+<li><a class="nav-link active" href="home.html">Ringkasan</a></li>
+<li><a class="nav-link" href="bahan.html">Bahan Baku</a></li>
+<li><a class="nav-link" href="transaksi.html">Transaksi Stok</a></li>
+<li><a class="nav-link" href="laporan.html">Laporan</a></li>
+<li><a class="nav-link" href="menu.html">Menu &amp; Resep</a></li>
+<li><a class="nav-link" href="supplier.html">Supplier</a></li>
+</ul>
+</div>
+<!-- USER PANEL -->
+
+<a aria-label="Buka profil akun" class="user-panel-link" href="profil.html"><div class="user-panel"><div class="user-info"><span class="user-avatar"><img alt="Foto profil" class="user-avatar-image" id="userPhoto"/><span id="userInitial">AK</span></span><div><div id="userName">Memuat...</div><div id="userEmail">Memuat...</div></div></div><span class="user-profile-chevron">›</span></div></a></aside>
+<!-- MAIN CONTENT -->
+<main class="main-content">
+<!-- TOP BAR -->
+<div class="top-bar">
+<!-- JUDUL -->
+<div>
+<div style="color:var(--maroon); font-size:11px; font-weight:700; letter-spacing:1px;">
+                    DAPUR BAKARAN AYAM PEDAS
+                </div>
+<h1 class="page-title">Ringkasan stok</h1>
+<p id="welcomeText" style="color:var(--text-muted);">
+                    Selamat datang, . Berikut kondisi bahan baku dapur hari ini.
+                </p>
+</div>
+<!-- JAM + TOMBOL -->
+<div class="topbar-actions">
+<div class="datetime-simple">
+<span id="tanggalRealtime">Memuat tanggal...</span>
+<span>|</span>
+<span id="jamRealtime">00:00:00</span>
+</div>
+<div style="display:flex; gap:10px;">
+<a class="btn btn-primary" href="transaksi.html?openModal=1" style="text-decoration:none;">
+                        + Catat transaksi
+                    </a>
+<a class="btn" href="bahan.html" style="text-decoration:none;">
+                        Kelola bahan
+                    </a>
+</div>
+</div>
+</div>
+<!-- STATISTIK STOK -->
+<div class="stats-grid">
+<div class="card">
+<div style="font-size:11px; color:var(--text-muted); font-weight:700;">
+                    JENIS BAHAN
+                </div>
+<div style="font-size:28px; font-weight:700; margin:8px 0;">
+<span id="statJenis">0</span>
+<span style="font-size:13px; font-weight:400;">bahan</span>
+</div>
+<div style="font-size:12px; color:var(--text-muted);">
+                    Terdaftar di gudang
+                </div>
+</div>
+<div class="card">
+<div style="font-size:11px; color:var(--text-muted); font-weight:700;">
+                    MASUK HARI INI
+                </div>
+<div id="statMasuk" style="font-size:28px; font-weight:700; margin:8px 0;">
+                    0
+                </div>
+<div style="font-size:12px; color:var(--text-muted);">
+                    Total bahan masuk hari ini
+                </div>
+</div>
+<div class="card">
+<div style="font-size:11px; color:var(--text-muted); font-weight:700;">
+                    KELUAR HARI INI
+                </div>
+<div id="statKeluar" style="font-size:28px; font-weight:700; margin:8px 0;">
+                    0
+                </div>
+<div style="font-size:12px; color:var(--text-muted);">
+                    Total bahan terpakai hari ini
+                </div>
+</div>
+<div class="card">
+<div style="font-size:11px; color:var(--text-muted); font-weight:700;">
+                    STOK MENIPIS
+                </div>
+<div style="font-size:28px; font-weight:700; margin:8px 0;">
+<span id="statMenipis">0</span>
+<span style="font-size:13px; font-weight:400;">bahan</span>
+</div>
+<div style="font-size:12px; color:var(--text-muted);">
+                    Sudah di batas minimum
+                </div>
+</div>
+</div>
+<!-- AKTIVITAS DAN STOK MENIPIS -->
+<div class="two-col">
+<!-- PERLU SEGERA DIBELI -->
+<div class="card">
+<div style="display:flex; justify-content:space-between; align-items:center;">
+<div>
+<h3 style="font-size:16px;">
+                            Perlu segera dibeli
+                        </h3>
+<p style="font-size:12px; color:var(--text-muted);">
+                            Bahan yang stoknya sudah menyentuh batas minimum
+                        </p>
+</div>
+<a href="bahan.html" style="color:var(--maroon); text-decoration:none; font-size:13px; font-weight:600;">
+                        Lihat semua
+                    </a>
+</div>
+<div id="listMenipis" style="margin-top:14px;"></div>
+</div>
+<!-- AKTIVITAS TERAKHIR -->
+<div class="card">
+<div style="display:flex; justify-content:space-between; align-items:center;">
+<h3 style="font-size:16px;">
+                        Aktivitas terakhir
+                    </h3>
+<a href="transaksi.html" style="color:var(--maroon); text-decoration:none; font-size:13px; font-weight:600;">
+                        Riwayat
+                    </a>
+</div>
+<div id="listAktivitas" style="margin-top:14px;"></div>
+</div>
+</div>
+</main>
+</div>
+<!-- JAVASCRIPT -->
+<script src="app.js"></script>
+<script src="jquery-ui-app.js"></script>
+<script>
+    // UPDATE TANGGAL DAN JAM REALTIME
+    function updateTanggalJam() {
+
+        const sekarang = new Date();
+
+        const tanggal = sekarang.toLocaleDateString("id-ID", {
+            weekday: "long",
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric"
+        });
+
+        const jam = sekarang.toLocaleTimeString("id-ID", {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: false
+        });
+
+        document.getElementById("tanggalRealtime").textContent = tanggal;
+
+        document.getElementById("jamRealtime").textContent = jam;
+    }
+
+    // Jalankan pertama kali
+    updateTanggalJam();
+
+    // Perbarui setiap detik
+    setInterval(updateTanggalJam, 1000);
+
+</script>
+</body>
+</html>

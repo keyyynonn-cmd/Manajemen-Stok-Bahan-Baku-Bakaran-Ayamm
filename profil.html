@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Profil Akun - Bakaran Ayam Pedas</title>
+    <link href="style.css" rel="stylesheet"/>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div>
+            <div class="brand-box">
+
+                <div class="brand-logo-icon">
+                    <img alt="Logo" src="logo bakaran ayam.png"/>
+                </div>
+
+                <div class="brand-text-wrap">
+                    <span class="brand-title">Bakaran Ayam Pedas</span>
+                    <span class="brand-subtitle">MANAJEMEN STOK</span>
+                </div>
+
+                <button
+                    aria-label="Tutup atau buka menu"
+                    class="sidebar-toggle"
+                    id="sidebarToggle"
+                    title="Tutup atau buka menu"
+                    type="button">
+                    ☰
+                </button>
+
+            </div>
+
+            <ul class="nav-list">
+                <li><a class="nav-link" href="home.html">Ringkasan</a></li>
+                <li><a class="nav-link" href="bahan.html">Bahan Baku</a></li>
+                <li><a class="nav-link" href="transaksi.html">Transaksi Stok</a></li>
+                <li><a class="nav-link" href="laporan.html">Laporan</a></li>
+                <li><a class="nav-link" href="menu.html">Menu &amp; Resep</a></li>
+                <li><a class="nav-link" href="supplier.html">Supplier</a></li>
+            </ul>
+        </div>
+
+        <!-- PANEL USER -->
+        <a
+            aria-label="Buka profil akun"
+            class="user-panel-link"
+            href="profil.html">
+
+            <div class="user-panel">
+
+                <div class="user-info">
+
+                    <span class="user-avatar">
+                        <img
+                            alt="Foto profil"
+                            class="user-avatar-image"
+                            id="userPhoto"/>
+
+                        <span id="userInitial">AK</span>
+                    </span>
+
+                    <div>
+                        <div id="userName">Memuat...</div>
+                        <div id="userEmail">Memuat...</div>
+                    </div>
+
+                </div>
+
+                <span class="user-profile-chevron">›</span>
+
+            </div>
+        </a>
+
+    </aside>
+
+
+    <!-- KONTEN PROFIL -->
+    <main class="main-content profile-page">
+
+        <section class="profile-card">
+
+            <!-- BANNER FULL -->
+            <div class="profile-cover" id="coverPreview">
+
+                <button
+                    class="cover-edit"
+                    id="btnCover"
+                    type="button">
+                    ✎ Ganti Cover
+                </button>
+
+            </div>
+
+
+            <!-- IDENTITAS PROFIL -->
+            <div class="profile-main">
+
+                <div class="profile-person">
+
+                    <div class="profile-photo-wrap">
+
+                        <img
+                            alt="Foto profil"
+                            id="fotoPreview"
+                            style="display:none;"/>
+
+                        <span
+                            class="profile-photo-initial"
+                            id="profilInitial">
+                            AK
+                        </span>
+
+                        <button id="btnFoto" type="button">
+                            ✎
+                        </button>
+
+                    </div>
+
+                    <div class="profile-identity">
+
+                        <h2 id="namaPreview">Memuat nama...</h2>
+
+                        <p id="jabatanPreview">Karyawan</p>
+
+                        <p id="emailPreview">Memuat email...</p>
+
+                    </div>
+
+                </div>
+
+                <div class="profile-skills">
+
+                    <span class="profile-label">KEAHLIAN</span>
+
+                    <div
+                        class="skills-list"
+                        id="skillsPreview">
+                        Belum ada keahlian.
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- INFORMASI AKUN -->
+            <div class="profile-info-grid">
+
+                <div class="profile-info-box">
+                    <span>✉ EMAIL</span>
+                    <strong id="infoEmail">-</strong>
+                </div>
+
+                <div class="profile-info-box">
+                    <span>♙ PERAN AKUN</span>
+                    <strong id="infoRole">-</strong>
+                </div>
+
+                <div class="profile-info-box">
+                    <span>⌖ LOKASI</span>
+                    <strong id="infoLokasi">-</strong>
+                </div>
+
+                <div class="profile-info-box">
+                    <span>▦ BERGABUNG SEJAK</span>
+                    <strong id="infoTanggal">-</strong>
+                </div>
+
+            </div>
+
+
+            <!-- LOGOUT -->
+            <button
+                class="btn profile-logout"
+                id="btnLogout"
+                type="button">
+                ↪ Keluar dari akun
+            </button>
+
+        </section>
+
+
+        <!-- MODAL EDIT PROFIL -->
+        <div class="modal-backdrop" id="modalEditProfil">
+
+            <div class="modal-box profile-modal">
+
+                <div class="profile-modal-heading">
+
+                    <h3>Edit Profil</h3>
+
+                    <button
+                        class="btn"
+                        id="btnTutupModal"
+                        type="button">
+                        ✕
+                    </button>
+
+                </div>
+
+                <form
+                    enctype="multipart/form-data"
+                    id="formProfil">
+
+                    <div class="form-group">
+                        <label>Nama lengkap</label>
+                        <input
+                            class="form-control"
+                            id="editNama"
+                            name="nama"
+                            required
+                            type="text"/>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Jabatan / Posisi</label>
+                        <input
+                            class="form-control"
+                            id="editJabatan"
+                            name="jabatan"
+                            placeholder="Contoh: Admin Gudang"
+                            type="text"/>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Lokasi</label>
+                        <input
+                            class="form-control"
+                            id="editLokasi"
+                            name="lokasi"
+                            placeholder="Contoh: Purwokerto"
+                            type="text"/>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Keahlian</label>
+                        <input
+                            class="form-control"
+                            id="editKeahlian"
+                            name="keahlian"
+                            placeholder="Contoh: Manajemen Stok, Admin"
+                            type="text"/>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Foto Profil</label>
+                        <input
+                            accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                            class="form-control"
+                            id="editFoto"
+                            name="foto_profil"
+                            type="file"/>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Foto Cover</label>
+                        <input
+                            accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                            class="form-control"
+                            id="editCover"
+                            name="foto_cover"
+                            type="file"/>
+                    </div>
+
+                    <p id="pesanProfil"></p>
+
+                    <div class="profile-modal-actions">
+
+                        <button
+                            class="btn"
+                            id="btnBatal"
+                            type="button">
+                            Batal
+                        </button>
+
+                        <button
+                            class="btn btn-primary"
+                            type="submit">
+                            Simpan Perubahan
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="jquery-ui-app.js"></script>
+<script src="profile.js"></script>
+
+</body>
+</html>

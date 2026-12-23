@@ -1,0 +1,36 @@
+PETUNJUK PERBAIKAN NAVBAR & PROFIL
+==================================
+
+File yang diperbarui:
+- home.html, bahan.html, transaksi.html, laporan.html, menu.html, supplier.html, profil.html
+  Semua halaman sekarang memakai satu kartu profil navbar yang sama. Tidak ada kartu akun
+  duplikat dan tombol Keluar tidak muncul di halaman selain profil.
+- jquery-ui-app.js
+  Mengatur tombol sidebar, menyimpan status sidebar (localStorage), dan mengambil data
+  profil dari api/profile.php agar foto/nama/email sama di semua halaman.
+- profile.js
+  Menampilkan foto profil, inisial jika foto belum diunggah, serta menyinkronkan foto
+  ke navbar setelah profil disimpan.
+- style.css
+  Menata sidebar terbuka/tertutup, posisi tombol toggle di tepi sidebar, dan halaman profil
+  agar menggunakan lebar area kerja tanpa bingkai luar.
+- profil.html
+  Form upload menerima JPG, JPEG, PNG, dan WEBP.
+
+CARA MEMASANG
+1. Tutup tab aplikasi, lalu backup folder project lama.
+2. Ekstrak folder "BAKARAN AYAM PEDAS" dari ZIP ini.
+3. Salin folder hasil ekstrak ke htdocs (atau ganti file project lama dengan file di folder ini).
+4. Pastikan nama database di config/database.php sesuai database lokal.
+5. Jalankan Apache dan MySQL dari XAMPP.
+6. Buka melalui http://localhost/BAKARAN%20AYAM%20PEDAS/login.html
+7. Login, buka Profil Akun > Edit Profile untuk mengganti foto profil atau cover.
+
+CATATAN
+- Upload gambar divalidasi di server dan dibatasi maksimal 3 MB per gambar.
+- API sudah menerima JPG/JPEG, PNG, dan WEBP. PNG tidak perlu konversi.
+- Foto disimpan di uploads/profile. Pastikan folder ini dapat ditulisi oleh PHP.
+- Struktur database.sql di paket ini sudah mencakup kolom jabatan, lokasi, keahlian,
+  foto_profil, dan foto_cover. Jika database yang sedang dipakai dibuat dari versi lama,
+  jalankan tambah_kolom_profil.sql atau sesuaikan kolom yang belum ada sebelum memakai fitur profil.
+- Tombol Keluar hanya tersedia pada halaman profil.

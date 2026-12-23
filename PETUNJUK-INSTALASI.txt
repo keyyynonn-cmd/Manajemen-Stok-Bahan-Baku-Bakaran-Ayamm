@@ -1,0 +1,20 @@
+BAKARAN AYAM PEDAS - VERSI PHP + MYSQL
+
+PERSIAPAN
+1. Install/jalankan XAMPP. Aktifkan Apache dan MySQL.
+2. Salin folder BAKARAN AYAM PEDAS ke C:\xampp\htdocs\bakaran-ayam-pedas
+3. Buka http://localhost/phpmyadmin
+4. Import file database.sql.
+5. Pastikan config/database.php sesuai user/password MySQL XAMPP. Default XAMPP: root tanpa password.
+6. Buka http://localhost/bakaran-ayam-pedas/buat_admin_awal.php untuk membuat akun pemilik/admin pertama.
+7. Setelah admin berhasil dibuat, HAPUS buat_admin_awal.php dari folder project.
+8. Buka http://localhost/bakaran-ayam-pedas/login.html dan login sebagai admin.
+9. Karyawan dapat mendaftar melalui tab Buat Akun. Akun baru berstatus pending. Admin menyetujui akun melalui phpMyAdmin dengan SQL: UPDATE users SET status='aktif' WHERE email='email-karyawan@contoh.com'; Setelah aktif, karyawan login dan seluruh pengguna berbagi data stok/transaksi.
+
+CATATAN PENTING
+- Jangan membuka HTML dengan double-click/file://. Harus melalui http://localhost agar PHP dan session berjalan.
+- Pendaftaran publik membuat akun role karyawan berstatus pending; admin harus mengaktifkannya melalui phpMyAdmin sebelum pengguna dapat login.
+- API saat ini mendukung tambah/edit/hapus bahan, tambah supplier, tambah transaksi stok, tambah menu, login, daftar, logout, dan baca data.
+- Stok keluar ditolak jika stok tidak cukup. Perubahan stok dan catatan transaksi disimpan dalam satu transaksi database.
+- Untuk pemakaian online, upload ke hosting PHP/MySQL, aktifkan HTTPS, ubah kredensial database, dan hapus file setup admin.
+- Menu & resep di tampilan ZIP awal baru mencakup form dasar; penyimpanan resep per bahan dan produksi otomatis belum diimplementasikan pada integrasi tahap ini.
